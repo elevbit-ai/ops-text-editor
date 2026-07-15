@@ -1,0 +1,185 @@
+================================================================================
+           GUIA COMPLETO DE COMANDOS - PROMPT OPS (.ops)
+================================================================================
+
+Desenvolvedor: Joaquim Pedro de Morais Filho | USAcomment.com
+Sistema: OPS Prompt System + OPS Text Editor
+Versao: 1.0
+
+================================================================================
+1. O QUE E UM ARQUIVO .OPS
+================================================================================
+
+Arquivo de script que executa comandos no Windows via PROMPT OPS.
+Pode conter comandos CMD, instrucoes OPS e comentarios.
+
+Extensao: .ops
+Abrir: duplo clique (associado ao OPS Prompt System)
+Editar: botao direito > Editar com OPS Text Editor
+
+================================================================================
+2. ESTRUTURA BASICA
+================================================================================
+
+# Isto e um comentario (ignorado)
+
+@ops 1.0                    <- Versao do script
+@echo Mensagem no console   <- Exibe texto
+@wait 2                     <- Pausa 2 segundos
+comando cmd                 <- Executa no Windows CMD
+
+================================================================================
+3. COMANDOS OPS (INSTRUCOES @)
+================================================================================
+
+@ops VERSAO
+  Define versao do script.
+  Exemplo: @ops 1.0
+
+@echo TEXTO
+  Exibe mensagem no console OPS.
+  Exemplo: @echo Iniciando backup...
+
+@print TEXTO
+  Igual ao @echo.
+  Exemplo: @print Processo OK
+
+@wait SEGUNDOS
+  Pausa a execucao.
+  Exemplo: @wait 3
+
+@cd CAMINHO
+  Muda diretorio de trabalho do script.
+  Exemplo: @cd C:\Users\franc\Downloads
+
+@run COMANDO
+  Executa comando explicitamente.
+  Exemplo: @run ipconfig /all
+
+@label NOME
+  Define um marcador (ponto de referencia).
+  Exemplo: @label inicio
+
+@goto NOME
+  Pula para um @label.
+  Exemplo: @goto inicio
+
+@if exist ARQUIVO then COMANDO
+  Executa COMANDO se arquivo existir.
+  Exemplo: @if exist C:\teste.txt then @echo Arquivo encontrado
+
+@pause
+  Marca pausa logica (mensagem no console).
+
+================================================================================
+4. COMANDOS CMD (LINHA DIRETA)
+================================================================================
+
+Qualquer linha SEM @ no inicio e executada como comando Windows:
+
+  dir                         Lista arquivos
+  echo Ola                    Exibe texto no CMD
+  ver                         Versao do Windows
+  ipconfig                    Configuracao de rede
+  ping google.com             Teste de conexao
+  mkdir C:\pasta              Cria pasta
+  copy origem destino         Copia arquivo
+  del arquivo.txt             Apaga arquivo
+  type arquivo.txt            Mostra conteudo
+  start notepad.exe           Abre programa
+  cd C:\pasta                 Muda diretorio
+  cls                         Limpa tela CMD
+  pause                       Pausa no CMD
+  tasklist                    Lista processos
+  systeminfo                  Info do sistema
+
+================================================================================
+5. VARIAVEIS DISPONIVEIS
+================================================================================
+
+%CD%            Diretorio atual do script OPS
+%USERPROFILE%   Pasta do usuario
+%TEMP%          Pasta temporaria
+%PATH%          Caminho do sistema (via CMD)
+
+Exemplo:
+  @echo Pasta do usuario: %USERPROFILE%
+  @cd %USERPROFILE%\Downloads
+
+================================================================================
+6. EXEMPLOS PRATICOS
+================================================================================
+
+--- Exemplo 1: Info do sistema ---
+@ops 1.0
+@echo === INFO DO SISTEMA ===
+systeminfo
+@echo Fim.
+
+--- Exemplo 2: Backup simples ---
+@ops 1.0
+@cd %USERPROFILE%\Documents
+@echo Copiando arquivos...
+copy *.txt C:\Backup\
+@echo Backup concluido.
+
+--- Exemplo 3: Condicional ---
+@ops 1.0
+@if exist C:\importante.txt then @echo Arquivo OK
+@if exist C:\importante.txt then type C:\importante.txt
+@echo Verificacao finalizada.
+
+--- Exemplo 4: Rede ---
+@ops 1.0
+@echo Testando internet...
+ping -n 3 8.8.8.8
+ipconfig
+
+================================================================================
+7. ATALHOS NO OPS PROMPT SYSTEM
+================================================================================
+
+  Abrir .ops     Carrega script
+  EXECUTAR       Roda o script
+  PARAR          Interrompe execucao
+  Limpar         Limpa console
+  Guia OPS       Ajuda virtual integrada
+  Associar .ops  Registra extensao no Windows
+
+================================================================================
+8. ASSOCIAR .OPS EM TODOS OS PCS
+================================================================================
+
+Execute como Administrador:
+
+  INSTALAR_OPS_TODOS_PCS.bat
+
+Ou em rede:
+
+  INSTALAR_OPS_REDE.ps1
+
+Isso associa .ops ao OPS Prompt System em todos os usuarios do computador.
+
+================================================================================
+9. SEGURANCA
+================================================================================
+
+- Scripts .ops executam comandos REAIS no Windows.
+- Nao execute arquivos .ops de fontes desconhecidas.
+- Revise o conteudo antes de executar.
+
+================================================================================
+10. SUPORTE
+================================================================================
+
+Desenvolvedor: Joaquim Pedro de Morais Filho
+Site: USAcomment.com
+
+Arquivos:
+  OPS_Prompt_System.exe   -> Executa scripts .ops
+  OPS_Text_Editor.exe     -> Edita arquivos .ops
+  GUIA_COMANDOS_OPS.txt   -> Este guia
+
+================================================================================
+                         FIM DO GUIA
+================================================================================
